@@ -8,14 +8,15 @@ Because the tools are not exactly the nicest thing on earth next to a SIP device
 
 The idea behind the tools is to aid administrators and security folks make informed decisions when evaluating the security of their SIP-based servers and devices. The tools are intended to be used for educational and demonstrational purposes. We advise people to request permission before making use of the tool suite against any network. Just like a knife, it can be used for good and bad. We hope that SIPVicious tool suite proves to be a very sharp one.
 
-#### I'm running
-```svwar```
- against a PBX server and not getting any results
+#### I'm running `svwar` against a PBX server and not getting any results
 
 That might mean two things:
+
 - You do not have any valid extensions in your guess method. If you know any valid extension on the target PBX try that out and make sure that it shows up in the results. You can specify numeric ranges to try via the `-e`
  (or `-r`) option, or dictionary files containing possible extension names via the `-d` option.
-- You're running `svwar` against a PBX that does not differentiate responses between existing and non-existing extensions. You can try different methods, such as INVITE and see what comes up. `svwar` has an option `--force`
+- You're running `svwar` against a PBX that does not differentiate responses between existing and non-existing extensions. 
+
+You can try different methods, such as INVITE and see what comes up. `svwar` has an option `--force`
 . This should be used in lab environment when one is testing a SIP device for behavior quirks. Using this in live environment may create unnecessary network traffic.
 
 #### `svwar` refuses to scan - Am I doing something wrong?
