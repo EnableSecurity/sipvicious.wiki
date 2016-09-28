@@ -10,9 +10,7 @@ http://www.hackmeeting.org/materiali/voipsec_hm07.pdf
 
 http://www.slideshare.net/txipi/seguridad-en-voip-hackelarre/
 
-## Tutorials
 
-[October newsletter of Learn Security Online](http://www.learnsecurityonline.com/index.php?option=com_content&task=view&id=216&Itemid=71)
 
 ## Magazines
 
