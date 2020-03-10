@@ -11,10 +11,10 @@ It currently consists of four tools:
 # Requirements
 
 ## Python
-SIPVicious works on any system that supports python 2.6 or greater.
+SIPVicious works on any system that supports Python 3.
 
 ## Operating System
-It was tested on the following systems:
+It was previously tested on the following systems:
   * Linux
   * Mac OS X
   * Windows
