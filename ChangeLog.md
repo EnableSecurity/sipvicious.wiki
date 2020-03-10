@@ -1,6 +1,14 @@
 # Changelog
 
-## v.0.2.8
+## v0.3.0
+
+* Port to Python 3! thanks to [0xInfection](https://twitter.com/0xInfection)
+* IPv6 support for svwar and svcrack
+* svcrack now takes the --method option too
+* qop and md5-sess auth support added
+* lots of bug fixes
+
+## v0.2.8
    * Feature: INVITE sends a BYE and supports ACK
    * Feature: man pages can be produced with --manpage and man pages are included
    * Bug fix: removed fingerprinting completely
