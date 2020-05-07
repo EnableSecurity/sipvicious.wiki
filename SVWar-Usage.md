@@ -1,6 +1,6 @@
-# How to use svwar
+## How to use `svwar`
 
-## Introduction
+### Introduction
 
 Svwar is a free SIP PBX extension line scanner. In concept it works similar to traditional wardialers by guessing a range of extensions or a given list of extensions.
 
@@ -11,7 +11,7 @@ Svwar can:
   * Use different SIP request methods for scanning since not all PBX servers behave the same
   * resume previous scans
 
-## `svwar` Usage
+### `svwar` Usage
 
 ```
 Usage: sipvicious_svwar [options] target
