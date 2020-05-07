@@ -1,25 +1,23 @@
-# What is SIPVicious tool suite?
+## SIPVicious Wiki
 
-SIPVicious suite is a set of tools that can be used to audit SIP based VoIP systems.
-It currently consists of four tools:
-  * svmap - this is a sip scanner. Lists SIP devices found on an IP range
-  * svwar - identifies active extensions on a PBX
-  * svcrack - an online password cracker for SIP PBX
-  * svreport - manages sessions and exports reports to various formats
-  * svcrash - attempts to stop unauthorized svwar and svcrack scans
+Welcome to the wiki!
 
-# Requirements
+<p align="center">
+  <img src="https://camo.githubusercontent.com/59ef61e22aa859368dec7880f5d8504f4cfbd706/68747470733a2f2f626c6f672e736970766963696f75732e636f6d2f696d616765732f736970766963696f75732e706e67" alt="sipvicious-logo" />
+</p>
 
-## Python
-SIPVicious works on any system that supports Python 3.
-
-## Operating System
-It was previously tested on the following systems:
-  * Linux
-  * Mac OS X
-  * Windows
-  * FreeBSD 6.2
-  * Jailbroken iPhone with python installed
-
-If you use it on systems that are not mentioned here please let me know goes it goes.
-
+- [Home](https://github.com/EnableSecurity/sipvicious/wiki) - Welcome to the wiki!
+- Introduction:
+    - [Basics](https://github.com/EnableSecurity/sipvicious/wiki/Basics) - Setting up dependencies & sipvicious.
+    - [Toolset](https://github.com/EnableSecurity/sipvicious/wiki/Tools) - Know the tools within the toolset.
+    - [Getting Started](https://github.com/EnableSecurity/sipvicious/wiki/GettingStarted) - Running the tools you just installed.
+- Usage:
+    - [`svmap` Usage](https://github.com/EnableSecurity/sipvicious/wiki/SVMap-Usage) - Using `svmap`.
+    - [`svwar` Usage](https://github.com/EnableSecurity/sipvicious/wiki/SVWar-Usage) - Using `svwar`.
+    - [`svcrack` Usage](https://github.com/EnableSecurity/sipvicious/wiki/SVCrack-Usage) - Using `svcrack`.
+    - [`svcrash` FAQs](https://github.com/EnableSecurity/sipvicious/wiki/SVCrash-FAQ) - Solving queries about `svcrash`.
+    - [Other FAQs](https://github.com/EnableSecurity/sipvicious/wiki/FAQs) - Answers to your questions.
+- Development:
+    - [Changelog](https://github.com/EnableSecurity/sipvicious/wiki/ChangeLog) - Tracking changes through the development.
+- Others:
+    - [Media Mentions](https://github.com/EnableSecurity/sipvicious/wiki/Media-Mentions) - Media mentions about sipvicious.
