@@ -61,8 +61,7 @@ Options:
                         between 1230001999 to 1230999999"
   --maximumtime=MAXIMUMTIME
                         Maximum time in seconds to keep sending requests
-                        without                       receiving a response
-                        back
+                        without receiving a response back
   -D, --enabledefaults  Scan for default / typical passwords such as
                         1000,2000,3000 ... 1100, etc. This option is off by
                         default.                       Use --enabledefaults to
@@ -81,16 +80,16 @@ Options:
 
 Example:
 ```
-./svcrack 10.0.0.1
+./svcrack 10.0.0.1 -u 100
 ```
 To specify a hostname instead of the IP:
 ```
-./svcrack siphost.com -u 100
+./svcrack siphost.com -u 100 -u 100
 ```
 
 Example
 ```
-./svcrack -s session1 10.0.0.1
+./svcrack -s session1 10.0.0.1 -u 100
 ```
 This also serves the purpose of being compatible with the input and resume options.
 
@@ -99,7 +98,7 @@ This also serves the purpose of being compatible with the input and resume optio
 Resumes a previously incomplete session. To list sessions make use of "svreport.py list". When a session is saved, svcrack will periodically save the current state and also save the state upon exit.
 Example
 ```
-./svcrack --resume session1
+./svcrack --resume session1 -u 100
 ```
 
 ### Destination port
@@ -107,7 +106,7 @@ Example
 By default, most SIP devices listen on the udp port 5060. However some SIP phones might listen on a high port. Make use of svmap to scan for ports which speak SIP on a target address. You can then pass the non-standard port to svcrack by specifying "-p" option.
 Example
 ```
-./svcrack -p5061 10.0.0.1
+./svcrack -p5061 10.0.0.1 -u 100
 ```
 
 ### Timeout or Select time
@@ -115,37 +114,39 @@ Example
 This option allows you to specify the timeout for the select() function. If the network is slow, then it is recommended that you set this to something higher than the default. The default is 0.005. Try with 0.01 first, and start increasing.
 
 Example
-
-./svcrack -t 0.1 10.0.0.1
+```
+./svcrack -t 0.1 10.0.0.1 -u 100
+```
 
 ### Compact mode
 
 SIP supports compact mode, where some headers can be written in short form. By default this is disabled because some devices might not support it.
 Example
 ```
-./svcrack -c 10.0.0.1
+./svcrack -c 10.0.0.1 -u 100
 ```
 
 ### Method
 
 By default, war uses the REGISTER method. However some devices might not reveal existing extensions through this method. You may specify a different method to scan with, such as OPTIONS and INVITE. Note that INVITE can be noisy and generate a "ring" at the other end. For a list of method consult with the relevant RFCs or the wikipedia page.
+
 Example
 ```
-./svcrack -m INVITE 10.0.0.1
+./svcrack -m INVITE 10.0.0.1 -u 100
 ```
 
 ### Verbose
 The verbose gives you more info. If you need to view all debug information, then specify -vv instead of -v.
 Example
 ```
-./svcrack -vv 10.0.0.1
+./svcrack -vv 10.0.0.1 -u 100
 ```
 
 ### Quiet
 Quiet mode does not print anything except for critical errors. Be sure to save to a session if you want to still view the results later on.
 Example
 ```
-./svcrack -q 10.0.0.1
+./svcrack -q 10.0.0.1 -u 100
 ```
 
 ### Report Back
@@ -153,7 +154,7 @@ Example
 This option allows the end user to send a bug report to the author
 Example
 ```
-./svcrack -R 10.0.0.1 -s test
+./svcrack -R 10.0.0.1 -s test -u 100
 ```
 
 ### Force scan
@@ -161,7 +162,7 @@ Example
 svcrack does a sanity check before it starts scanning, to make sure that a PBX server is really listening at the target. This option overrides the sanity check.
 Example
 ```
-./svcrack --force 10.0.0.1
+./svcrack --force 10.0.0.1 -u 100
 ```
 
 ### Extension range mode
@@ -170,7 +171,7 @@ By default svcrack will try to guess numeric ranges between 100 and 999. You can
 
 Example
 ```
-./svcrack -e 1-99,1000-9999,150-200 1.0.0.1
+./svcrack -e 1-99,1000-9999,150-200 1.0.0.1 -u 100
 ```
 
 ### Zero padding
@@ -179,25 +180,42 @@ When making use of the extension range mode, possible extension numbers can be p
 
 Example
 ```
-./svcrack -z4 -e1-9999 10.0.0.1
+./svcrack -z4 -e1-9999 10.0.0.1 -u 100
 ```
 
 ### Dictionary guessing mode
 
-Dictionary refers to a text file with a list of possible extension names. This allows for alphanumeric PBX extensions.
+Dictionary refers to a text file with a list of possible passwords. This allows for alphanumeric PBX extensions.
 
 Example
 ```
-./svcrack -d dictionary.txt 10.0.0.1
+./svcrack -d dictionary.txt 10.0.0.1 -u 100
+```
+
+### Nonce Reuse
+
+Nonce reuse refers to the replay attack technique which could be used to speed up the cracking process:
+```
+./svcrack -u 100 -n 10.0.0.1
+```
+
+### Enable Defaults
+
+This option allows scanning for default passwords/weak passwords. Can be activated using the `-D` or the `--enabledefaults` switch.
+```
+./svcrack -u 100 -D 10.0.0.1
+```
+
+### Maximum Time
+
+This option decides on what is the max. time to keep sending requests before a response is received.
+```
+./svcrack --maximumtime 2 -u 100 10.0.0.1
 ```
 
 ### Further examples
 
 Scan from 00000 to 99999 using padding, and save the session to 'session1':
 ```
-./svcrack -s session1 -e0-99999 -z5 10.0.0.1
-```
-Scanning for extensions using a dictionary file with verbose enabled:
-```
-./svcrack -d dictionary.txt 10.0.0.1  -v
+./svcrack -s session1 -e0-99999 -z5 10.0.0.1 -u 100
 ```
