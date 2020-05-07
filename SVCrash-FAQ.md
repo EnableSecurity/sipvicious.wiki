@@ -1,4 +1,4 @@
-# `svcrash` FAQ - frequently asked questions
+## `svcrash` FAQ - frequently asked questions
 
 #### What does `svcrash.py` do?
 
