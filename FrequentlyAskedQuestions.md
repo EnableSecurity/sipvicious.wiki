@@ -1,4 +1,4 @@
-# FAQ - frequently asked questions
+# Frequently Asked Questions
 
 #### Why SIPVicious?
 
