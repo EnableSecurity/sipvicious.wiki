@@ -9,6 +9,7 @@
     - [`svmap` Usage](https://github.com/EnableSecurity/sipvicious/wiki/SVMap-Usage) - Using `svmap`.
     - [`svwar` Usage](https://github.com/EnableSecurity/sipvicious/wiki/SVWar-Usage) - Using `svwar`.
     - [`svcrack` Usage](https://github.com/EnableSecurity/sipvicious/wiki/SVCrack-Usage) - Using `svcrack`.
+    - [`svreport` Usage](https://github.com/EnableSecurity/sipvicious/wiki/SVReport-Usage) - Using `svreport`.
     - [`svcrash` FAQs](https://github.com/EnableSecurity/sipvicious/wiki/SVCrash-FAQ) - Solving queries about `svcrash`.
     - [Other FAQs](https://github.com/EnableSecurity/sipvicious/wiki/FAQs) - Answers to your questions.
 - Development:
