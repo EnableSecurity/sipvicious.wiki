@@ -2,9 +2,7 @@
 
 Welcome to the wiki!
 
-<p align="center">
-  <img src="https://camo.githubusercontent.com/59ef61e22aa859368dec7880f5d8504f4cfbd706/68747470733a2f2f626c6f672e736970766963696f75732e636f6d2f696d616765732f736970766963696f75732e706e67" alt="sipvicious-logo" />
-</p>
+<img src="https://camo.githubusercontent.com/59ef61e22aa859368dec7880f5d8504f4cfbd706/68747470733a2f2f626c6f672e736970766963696f75732e636f6d2f696d616765732f736970766963696f75732e706e67" alt="sipvicious-logo" />
 
 - [Home](https://github.com/EnableSecurity/sipvicious/wiki) - Welcome to the wiki!
 - Introduction:
