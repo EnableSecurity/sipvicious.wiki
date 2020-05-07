@@ -30,7 +30,7 @@ Feel free to [report](https://github.com/enablesecurity/sipvicious/issues/) any 
 SIPVicious doesn't have any dependencies as such. Apart from in-built libraries, only `svcrash` requires an external library:
 - [scapy](https://pypi.org/project/scapy/) - For crafting queries to crash the SIPVicious toolset.
 
-Rest of the Python libraries used by WAFW00F are standard libraries which come pre-installed with a Python 3.x interpreter.
+Rest of the Python libraries used by `sipvicious` are standard libraries which come pre-installed with a Python 3.x interpreter.
 
 ## Installation
 
