@@ -29,6 +29,6 @@ Able to manage sessions created by the rest of the tools and export to pdf, xml,
 See: [`svreport` Usage](https://github.com/EnableSecurity/sipvicious/wiki/SVReport-Usage)
 
 ### General help
-For usage help make use of -h or --help switch.
+For usage help make use of `-h` or `--help` switch.
 
 And if you're stuck you can always [pull up issues](https://github.com/enablesecurity/sipvicious/issues/new) on the bug tracker.
