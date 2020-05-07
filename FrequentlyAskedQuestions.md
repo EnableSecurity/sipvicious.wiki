@@ -16,8 +16,7 @@ That might mean two things:
  (or `-r`) option, or dictionary files containing possible extension names via the `-d` option.
 - You're running `svwar` against a PBX that does not differentiate responses between existing and non-existing extensions. 
 
-You can try different methods, such as INVITE and see what comes up. `svwar` has an option `--force`
-. This should be used in lab environment when one is testing a SIP device for behavior quirks. Using this in live environment may create unnecessary network traffic.
+You can try different methods, such as INVITE and see what comes up. `svwar` has an option `--force`. This should be used in lab environment when one is testing a SIP device for behavior quirks. Using this in live environment may create unnecessary network traffic.
 
 #### `svwar` refuses to scan - Am I doing something wrong?
 
@@ -51,11 +50,11 @@ In the case of `svmap`, `svwar` and `svcrack`, the data is stored in the tags in
 
 #### I have a question about `svcrash`
 
-Check out the SvcrashFrequentlyAskedQuestions
+Check out the [`svcrash` FAQ](https://github.com/EnableSecurity/sipvicious/wiki/SvcrashFrequentlyAskedQuestions)
 
 #### Why is my question not here?
 
-Probably because my telepathic skills leave a lot to be desired. Don't hesitate to email me sandro@enablesecurity.com
+Probably because my telepathic skills leave a lot to be desired. Don't hesitate to [email me](mailto:sandro@enablesecurity.com).
 
 #### Can we hire you?
 
