@@ -137,6 +137,11 @@ If however, you would like to scan a range randomly:
 ./svmap --randomize sipvicious.org/24
 ```
 
+Scanning an IPv6 address requires the `-6` flag:
+```
+./svmap -6 fe80::6ca6:57ff:fecf:a43f
+```
+
 ## Options
 
 ### Save
@@ -177,7 +182,7 @@ The --randomscan option scans internet ranges to SIP devices. It avoids non rout
 The --randomize option randomizes the given ranges of IPs instead of scanning sequentially.
 
 ```
-./svmap 1.0.0.1/24 10.0.0.1/24
+./svmap 1.0.0.1/24 --randomize
 ```
 
 ### Destination port
@@ -198,7 +203,7 @@ By default, svmap listens on udp port 5060. However there are times when that po
 This option allows you to specify the timeout for the select() function. If the network is slow, then it is recommended that you set this to something higher than the default. The default is 0.005. Try with 0.01 first, and start increasing.
 
 ```
-./svmap -t0.1 1.1.1.1
+./svmap -t 0.1 1.1.1.1
 ```
 
 ### Compact mode
