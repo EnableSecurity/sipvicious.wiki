@@ -76,7 +76,7 @@ Options:
 ```
 
 ### Target
-`svcrack` requires the user to pass a target as well as an username to crack. By default it will use guess passwords as numbers but additional options are available which can futher help you.
+`svcrack` requires the user to pass a target as well as an username to crack. By default it will use guess passwords as numbers but additional options are available which can further help you.
 
 Example:
 ```
@@ -84,8 +84,17 @@ Example:
 ```
 To specify a hostname instead of the IP:
 ```
-./svcrack siphost.com -u 100 -u 100
+./svcrack siphost.com -u 100
 ```
+To use a IPv6 address as a target, specify the `-6` switch:
+```
+./svcrack -6 fe80::6ca6:57ff:fecf:a43f -u 100
+```
+
+## Options
+### Save
+
+`-s` allows one to save a session with all the details of the scan. You must specify a session name which has not been used previously to save a session.  
 
 Example
 ```
@@ -95,7 +104,8 @@ This also serves the purpose of being compatible with the input and resume optio
 
 ### Resume
 
-Resumes a previously incomplete session. To list sessions make use of "svreport.py list". When a session is saved, svcrack will periodically save the current state and also save the state upon exit.
+Resumes a previously incomplete session. To list sessions make use of "svreport.py list". When a session is saved, svcrack will periodically save the current state and also save the state upon exit.  
+
 Example
 ```
 ./svcrack --resume session1 -u 100
@@ -104,6 +114,7 @@ Example
 ### Destination port
 
 By default, most SIP devices listen on the udp port 5060. However some SIP phones might listen on a high port. Make use of svmap to scan for ports which speak SIP on a target address. You can then pass the non-standard port to svcrack by specifying "-p" option.
+
 Example
 ```
 ./svcrack -p5061 10.0.0.1 -u 100
@@ -121,6 +132,7 @@ Example
 ### Compact mode
 
 SIP supports compact mode, where some headers can be written in short form. By default this is disabled because some devices might not support it.
+
 Example
 ```
 ./svcrack -c 10.0.0.1 -u 100
@@ -136,7 +148,8 @@ Example
 ```
 
 ### Verbose
-The verbose gives you more info. If you need to view all debug information, then specify -vv instead of -v.
+The verbose gives you more info. If you need to view all debug information, then specify -vvv instead of -v.
+
 Example
 ```
 ./svcrack -vv 10.0.0.1 -u 100
@@ -151,7 +164,8 @@ Example
 
 ### Report Back
 
-This option allows the end user to send a bug report to the author
+This option allows the end user to send a bug report to the author.
+
 Example
 ```
 ./svcrack -R 10.0.0.1 -s test -u 100
@@ -160,6 +174,7 @@ Example
 ### Force scan
 
 svcrack does a sanity check before it starts scanning, to make sure that a PBX server is really listening at the target. This option overrides the sanity check.
+
 Example
 ```
 ./svcrack --force 10.0.0.1 -u 100
