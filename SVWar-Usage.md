@@ -2,9 +2,9 @@
 
 ### Introduction
 
-Svwar is a free SIP PBX extension line scanner. In concept it works similar to traditional wardialers by guessing a range of extensions or a given list of extensions.
+`svwar` is a free SIP PBX extension line scanner. In concept it works similar to traditional wardialers by guessing a range of extensions or a given list of extensions.
 
-Svwar can:
+`svwar` can:
   * identify extensions on PBXs and through SIP proxies
   * Scan for large ranges of numeric extensions
   * Scan for extensions using a file containing a list of possible extension names
@@ -14,10 +14,10 @@ Svwar can:
 ### `svwar` Usage
 
 ```
-Usage: sipvicious_svwar [options] target
+Usage: ./svwar [options] target
 examples:
-sipvicious_svwar -e100-999 10.0.0.1
-sipvicious_svwar -d dictionary.txt 10.0.0.2
+./svwar -e100-999 10.0.0.1
+./svwar -d dictionary.txt 10.0.0.2
 
 
 Options:
@@ -84,7 +84,7 @@ Options:
 
 ## Target
 
-Svwar requires the user to pass a target, which can either be an ip address or a destination hostname.
+`svwar` requires the user to pass a target, which can either be an ip address or a destination hostname.
 
 #### Examples
 
@@ -97,13 +97,17 @@ To specify a hostname instead of the IP:
 ```
 ./svwar siphost.com
 ```
+To specify an IPv6 address instead, use the `-6` option:
+```
+./svwar -6 fe80::6ca6:57ff:fecf:a43f
+```
 
 ## Options
 
 ### Save
 The save option allows users to store the current session properties to a database. You can then make use of svreport to manage the sessions and export to other formats. Refer to SvreportUsage page for this.
 
-#### Example
+Example
 
 ```
 ./svwar -s session1 10.0.0.1
@@ -114,7 +118,7 @@ This also serves the purpose of being compatible with the input and resume optio
 ### Resume
 Resumes a previously incomplete session. To list sessions make use of "svreport.py list". When a session is saved, svwar will periodically save the current state and also save the state upon exit.
 
-#### Example
+Example
 
 ```
 ./svwar --resume session1
@@ -123,8 +127,7 @@ Resumes a previously incomplete session. To list sessions make use of "svreport.
 ### Destination port
 By default, most SIP devices listen on the udp port 5060. However some SIP phones might listen on a high port. Make use of svmap to scan for ports which speak SIP on a target address. You can then pass the non-standard port to svwar by specifying "-p" option.
 
-#### Example
-
+Example
 ```
 ./svwar -p5061 10.0.0.1
 ```
@@ -132,7 +135,7 @@ By default, most SIP devices listen on the udp port 5060. However some SIP phone
 ### Timeout or Select time
 This option allows you to specify the timeout for the select() function. If the network is slow, then it is recommended that you set this to something higher than the default. The default is 0.005. Try with 0.01 first, and start increasing.
 
-#### Example
+Example
 
 ```
 ./svwar -t 0.1 10.0.0.1
@@ -141,7 +144,7 @@ This option allows you to specify the timeout for the select() function. If the 
 ### Compact mode
 SIP supports compact mode, where some headers can be written in short form. By default this is disabled because some devices might not support it.
 
-#### Example
+Example
 
 ```
 ./svwar -c 10.0.0.1
@@ -150,7 +153,7 @@ SIP supports compact mode, where some headers can be written in short form. By d
 ### Method
 By default, war uses the REGISTER method. However some devices might not reveal existing extensions through this method. You may specify a different method to scan with, such as OPTIONS and INVITE. Note that INVITE can be noisy and generate a "ring" at the other end.  For a list of method consult with the relevant RFCs or the [wikipedia page](http://en.wikipedia.org/wiki/SIP_Requests).
 
-#### Example
+Example
 
 ```
 ./svwar -m INVITE 10.0.0.1
@@ -159,7 +162,7 @@ By default, war uses the REGISTER method. However some devices might not reveal 
 ### Verbose
 The verbose gives you more info. If you need to view all debug information, then specify -vv instead of -v.
 
-#### Example
+Example
 
 ```
 ./svwar -vv 10.0.0.1
@@ -168,7 +171,7 @@ The verbose gives you more info. If you need to view all debug information, then
 ### Quiet
 Quiet mode does not print anything except for critical errors. Be sure to save to a session if you want to still view the results later on.
 
-#### Example
+Example
 
 ```
 ./svwar -q 10.0.0.1
@@ -177,7 +180,7 @@ Quiet mode does not print anything except for critical errors. Be sure to save t
 ### Report Back
 This option allows the end user to send a bug report to the author
 
-#### Example
+Example
 
 ```
 ./svwar -R 10.0.0.1 -s test
@@ -186,7 +189,7 @@ This option allows the end user to send a bug report to the author
 ### Force scan
 Svwar does a sanity check before it starts scanning, to make sure that a PBX server is really listening at the target. This option overrides the sanity check.
 
-#### Example
+Example
 
 ```
 ./svwar --force 10.0.0.1
@@ -196,7 +199,7 @@ Svwar does a sanity check before it starts scanning, to make sure that a PBX ser
 By default svwar will try to guess numeric ranges between 100 and 999. You can specify the ranges by making use of the following format:
 start-end,start2-end2,start3-end3,...
 
-#### Example
+Example
 
 ```
 ./svwar -e 1-99,1000-9999,150-200 1.0.0.1
@@ -205,7 +208,7 @@ start-end,start2-end2,start3-end3,...
 ### Zero padding
 When making use of the extension range mode, possible extension numbers can be padded with a given number of zeros. For example, with options -z4, when trying extension number 1 the extension would be 0001.
 
-#### Example
+Example
 
 ```
 ./svwar -z4 -e1-9999 10.0.0.1
@@ -214,10 +217,32 @@ When making use of the extension range mode, possible extension numbers can be p
 ### Dictionary guessing mode
 Dictionary refers to a text file with a list of possible extension names. This allows for alphanumeric PBX extensions.
 
-#### Example
+Example
 
 ```
 ./svwar -d dictionary.txt 10.0.0.1
+```
+
+### Enable Defaults
+This mode helps in enabling the scanning of default extensions like `100`, `1000`, etc. To activate simply pass the `-D` or the `--enabledefaults` switch.
+
+Example
+```
+./svwar -D 10.0.0.1
+```
+
+### Maximum Time
+This argument specifies the maximum time to keep sending requests until a response is received. The value supplied to it must be in seconds.
+
+Example
+```
+./svwar --maximumtime 2 10.0.0.1
+```
+
+### Domain 
+This switch helps in the assigning of a domain name forcefully for the SIP message. 
+```
+./svwar --domain siphost.com 10.0.0.1
 ```
 
 ## Further examples
