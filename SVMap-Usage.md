@@ -75,7 +75,7 @@ Options:
   --randomize           Randomize scanning instead of scanning consecutive ip
                         addresses
   --srv                 Scan the SRV records for SIP on the destination domain
-                        name.The targets have to be domain names - example.org
+                        name. The targets have to be domain names - example.org
                         domain1.com
   --fromname=FROMNAME   specify a name for the from header
   -6, --ipv6            scan an IPv6 address
@@ -99,6 +99,12 @@ You can also specify a name instead of an IP address:
 
 ```
 ./svmap sipvicious.org/24
+```
+
+Scanning first 20 IPs:
+
+```
+./svmap --first 20 sipvicious.org/24
 ```
 
 Another way of specifying a custom range is to make use of "-", for example:
@@ -163,7 +169,7 @@ Resumes a previously incomplete session. To list sessions make use of `./svrepor
 ```
 
 ### Input
-The input option accepts previous sessions as input. Make use of svreport to list previous scans. It serves the purpose of being able to scan specific devices on specific ports. This allows security testers to scan the same devices at different times using different methods.
+The input option accepts previous sessions as input. Make use of `svreport` to list previous scans. It serves the purpose of being able to scan specific devices on specific ports. This allows security testers to scan the same devices at different times using different methods.
 
 One particular usage example is to scan for SIP devices using default options. Then at a given time scan for the SIP devices found in the previous scan using the INVITE method, which can get all the scanned devices to ring at the same time.
 
@@ -172,21 +178,21 @@ One particular usage example is to scan for SIP devices using default options. T
 ```
 
 ### Random Scan
-The --randomscan option scans internet ranges to SIP devices. It avoids non routable (internal and reserved) IP addresses.
+The `--randomscan` option scans internet ranges to SIP devices. It avoids non routable (internal and reserved) IP addresses.
 
 ```
 ./svmap --randomscan
 ```
 
 ### Randomize Scan
-The --randomize option randomizes the given ranges of IPs instead of scanning sequentially.
+The `--randomize` option randomizes the given ranges of IPs instead of scanning sequentially.
 
 ```
 ./svmap 1.0.0.1/24 --randomize
 ```
 
 ### Destination port
-By default, most SIP devices listen on the udp port 5060. However some SIP phones might listen on a high port. For example, X-lite is known to listen on "random" high ports. In that case, you can use ranges of ports to find out the port on which the SIP device is listening on.
+By default, most SIP devices listen on the UDP port 5060. However some SIP phones might listen on a high port. For example, X-lite is known to listen on "random" high ports. In that case, you can use ranges of ports to find out the port on which the SIP device is listening on.
 
 ```
 ./svmap -p5061,5080-5090 10.0.0.1-2
@@ -249,10 +255,22 @@ Quiet mode does not print anything except for critical errors. Be sure to save t
 ```
 
 ### Report Back
-This option allows the end user to send a bug report to the author
+This option allows the end user to send a bug report to the author.
 
 ```
 ./svmap -R 1.1.1.1
+```
+
+### SRV Records
+This option allows you to identify and scan using SRV records. Use the `--srv` switch to activate this mode.
+```
+./svmap --srv sipvicious.org
+```
+
+### From Name
+This option allow you use a specific name/address in the `From` header while crafting a SIP message.
+```
+./svmap --fromname s1p-h4x0r 10.0.0.1
 ```
 
 ## Further examples
