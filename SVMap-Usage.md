@@ -145,7 +145,7 @@ Scanning an IPv6 address requires the `-6` flag:
 ## Options
 
 ### Save
-The save option allows users to store the current session properties to a database. You can then make use of svreport to manage the sessions and export to other formats. Refer to SvreportUsage page for this.
+The save option allows users to store the current session properties to a database. You can then make use of svreport to manage the sessions and export to other formats. Refer to [SVReport Usage](SVReport-Usage) page for this.
 
 Example:
 
@@ -156,7 +156,7 @@ Example:
 This also serves the purpose of being compatible with the input and resume options.
 
 ### Resume
-Resumes a previously incomplete session. To list sessions make use of "svreport.py list". When a session is saved, svmap will periodically save the current state and also save the state upon exit.
+Resumes a previously incomplete session. To list sessions make use of `./svreport.py list`. When a session is saved, svmap will periodically save the current state and also save the state upon exit.
 
 ```
 ./svmap --resume session1
