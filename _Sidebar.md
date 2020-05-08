@@ -4,7 +4,7 @@
 - Introduction:
     - [Basics](https://github.com/EnableSecurity/sipvicious/wiki/Basics) - Setting up dependencies & sipvicious.
     - [Toolset](https://github.com/EnableSecurity/sipvicious/wiki/Tools) - Know the tools within the toolset.
-    - [Getting Started](https://github.com/EnableSecurity/sipvicious/wiki/GettingStarted) - Running the tools you just installed.
+    - [Getting Started](https://github.com/EnableSecurity/sipvicious/wiki/Getting-Started) - Running the tools you just installed.
 - Usage:
     - [`svmap` Usage](https://github.com/EnableSecurity/sipvicious/wiki/SVMap-Usage) - Using `svmap`.
     - [`svwar` Usage](https://github.com/EnableSecurity/sipvicious/wiki/SVWar-Usage) - Using `svwar`.
