@@ -59,4 +59,4 @@ For other distros, you got 2 options:
 - Installing via `pip`:
     - Simply using `pip install sipvicious` should do.
 
-For more info on getting started, head over to the [Getting Started](https://github.com/enablesecurity/sipvicious/wiki/GettingStarted) section.
+For more info on getting started, head over to the [Getting Started](https://github.com/enablesecurity/sipvicious/wiki/Getting-Started) section.
