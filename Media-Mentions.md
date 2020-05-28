@@ -18,7 +18,7 @@
 ### Not-So-Nice Way
 
 - [SIPVicious SIP Auditing Tool Activity - Cisco](https://tools.cisco.com/security/center/viewAlert.x?alertId=33141)
-- [To people with VoIP SIP Clients (twinkle, etc), friendly-scanner DOS attack - Fedora Mailing Lists](https://lists.fedoraproject.org/archives/list/users@lists.fedoraproject.org/thread/OKVUYBHLFWA6ATVQU22UVY5KUTOLOF3A/)
+- [To people with VoIP SIP Clients, friendly-scanner DOS attack - Fedora Mailing Lists](https://lists.fedoraproject.org/archives/list/users@lists.fedoraproject.org/thread/OKVUYBHLFWA6ATVQU22UVY5KUTOLOF3A/)
 - [How can I stop SIPVicious from flooding my SIP server?](https://serverfault.com/questions/549134/how-can-i-stop-sipvicious-friendly-scanner-from-flooding-my-sip-server)
 - [SIPVicious – The Not So “friendly-scanner”](https://www.nurango.ca/blog/sipvicious-the-not-so-friendly-scanner)
 - [Dodging Sipvicious Script Kiddies - OnSIP](https://www.onsip.com/voip-resources/voip-fundamentals/dodging-sipvicious-script-kiddies)
