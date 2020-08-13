@@ -207,6 +207,22 @@ Example
 ./svcrack -d dictionary.txt 10.0.0.1 -u 100
 ```
 
+The following is an example of the contents of a dictionary file:
+
+```
+123456
+12345
+123456789
+password
+iloveyou
+princess
+1234567
+12345678
+abc123
+```
+
+Please refer to the [SecLists](https://github.com/danielmiessler/SecLists) repository for freely available dictionary files.
+
 ### Nonce Reuse
 
 Nonce reuse refers to the replay attack technique which could be used to speed up the cracking process:
