@@ -223,6 +223,18 @@ Example
 ./svwar -d dictionary.txt 10.0.0.1
 ```
 
+
+The following is an example of the contents of a dictionary file:
+
+```
+user1
+user2
+user3
+```
+
+Please refer to the [SecLists](https://github.com/danielmiessler/SecLists) repository for freely available dictionary files.
+
+
 ### Enable Defaults
 This mode helps in enabling the scanning of default extensions like `100`, `1000`, etc. To activate simply pass the `-D` or the `--enabledefaults` switch.
 
