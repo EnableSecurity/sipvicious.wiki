@@ -58,4 +58,4 @@ Probably because my telepathic skills leave a lot to be desired. Don't hesitate 
 
 #### Can we hire you?
 
-Sure, I am available for (legit) pentesting and interesting security projects especially in Europe & US. [Get in touch](mailto:sandro@enablesecurity.com).
+Sure, at [Enable Security](https://www.enablesecurity.com), we are available for (legit) pentesting and interesting security projects especially in Europe & US. [Get in touch](mailto:contact@enablesecurity.com).
