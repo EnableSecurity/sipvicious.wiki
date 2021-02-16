@@ -39,16 +39,20 @@ Rest of the Python libraries used by `sipvicious` are standard libraries which c
 For other distros, you got 2 options:  
 
 - Installing via `git`:
-    - Clone the repository locally and navigate to the directory.
+    - Clone the repository locally and navigate to the directory:
     ```
     git clone https://github.com/enablesecurity/sipvicious.git
     cd sipvicious/
     ```
-    - Setup the tool.
+    - Setup the tool:
     ```
     python setup.py install
     ```
-    - Fire-up the scripts one by one.
+    - If that fails (e.g. due to a bug in setuptools) run this instead:
+    ```
+    pip3 install .
+    ```
+    - Fire-up the scripts one by one:
     ```
     sipvicious_svmap --help
     sipvicious_svcrack --help
