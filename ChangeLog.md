@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.2
+
+* Feature: IPv6 support to svmap
+* Bug fix: auth header exception handling
+* Bug fix: relative import error fixes
+* github issue templates for proper structured issue reporting
+* supplementary bug fixes as and when reported
+
 ## v0.3.0
 
 * Change: Port to Python 3! thanks to [0xInfection](https://twitter.com/0xInfection)
