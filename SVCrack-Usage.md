@@ -4,7 +4,7 @@ SVCrack is another tool of the sipvicious toolset which allows you to crack the 
 ## `svcrack` Usage
 ```Usage: sipvicious_svcrack -u username [options] target
 examples:
-sipvicious_svcrack -u100 -d dictionary.txt 10.0.0.1
+sipvicious_svcrack -u100 -d dictionary.txt udp://10.0.0.1:5080
 sipvicious_svcrack -u100 -r1-9999 -z4 10.0.0.1
 
 
@@ -40,7 +40,7 @@ Options:
   -u USERNAME, --username=USERNAME
                         username to try crack
   -d DICTIONARY, --dictionary=DICTIONARY
-                        specify a dictionary file with passwords
+                        specify a dictionary file with passwords or - for stdin
   -r RANGE, --range=RANGE
                         specify a range of numbers. example:
                         100-200,300-310,400
@@ -76,11 +76,12 @@ Options:
 ```
 
 ### Target
-`svcrack` requires the user to pass a target as well as an username to crack. By default it will use guess passwords as numbers but additional options are available which can further help you.
+`svcrack` requires the user to pass a target as well as an username to crack. The target can be specified in form of a full URL format, i.e. `udp://<host>:<port>`. By default it will use guess passwords as numbers but additional options are available which can further help you. 
 
 Example:
 ```
 ./svcrack 10.0.0.1 -u 100
+./svcrack udp://10.0.0.1:5080 -u 100
 ```
 To specify a hostname instead of the IP:
 ```
@@ -200,7 +201,7 @@ Example
 
 ### Dictionary guessing mode
 
-Dictionary refers to a text file with a list of possible passwords. This allows for alphanumeric PBX extensions.
+Dictionary refers to a text file with a list of possible passwords. You can specify - to direct svwar to take input via stdin. This allows for alphanumeric PBX extensions.
 
 Example
 ```
@@ -208,20 +209,24 @@ Example
 ```
 
 The following is an example of the contents of a dictionary file:
-
 ```
 123456
 12345
 123456789
 password
-iloveyou
+iloveyou<3
 princess
 1234567
 12345678
 abc123
 ```
 
-Please refer to the [SecLists](https://github.com/danielmiessler/SecLists) repository for freely available dictionary files.
+For input via STDIN:
+```bash
+echo '1001' | ./svcrack -d - 10.0.0.1 -u 100
+```
+
+Please refer to the [SecLists](https://github.com/danielmiessler/SecLists) repository for freely available dictionary files, or [maskprocessor](https://github.com/hashcat/maskprocessor) for generating combinations for possible extension names for STDIN.
 
 ### Nonce Reuse
 
