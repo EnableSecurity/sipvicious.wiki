@@ -17,7 +17,7 @@
 Usage: ./svwar [options] target
 examples:
 ./svwar -e100-999 10.0.0.1
-./svwar -d dictionary.txt 10.0.0.2
+./svwar -d dictionary.txt udp://10.0.0.2:5080
 
 
 Options:
@@ -51,7 +51,7 @@ Options:
                         possibly less compatible
   -d DICTIONARY, --dictionary=DICTIONARY
                         specify a dictionary file with possible extension
-                        names
+                        names or - for stdin
   -m OPTIONS, --method=OPTIONS
                         specify a request method. The default is REGISTER.
                         Other possible methods are OPTIONS and INVITE
@@ -84,12 +84,13 @@ Options:
 
 ## Target
 
-`svwar` requires the user to pass a target, which can either be an ip address or a destination hostname.
+`svwar` requires the user to pass a target, which can either be an ip address or a destination hostname. Additionally svwar now supports full URI formats, i.e. you can supply URLs in format of `udp://<host>:<port>`.
 
 #### Examples
 
 ```
-./svwar 10.0.0.1
+./svwar 10.0.0.1 
+./svwar udp://10.0.0.1:5080
 ```
 
 To specify a hostname instead of the IP:
@@ -215,25 +216,26 @@ Example
 ```
 
 ### Dictionary guessing mode
-Dictionary refers to a text file with a list of possible extension names. This allows for alphanumeric PBX extensions.
+Dictionary refers to a text file with a list of possible extension names. You can specify `-` to direct svwar to take input via stdin. This allows for alphanumeric PBX extensions.
 
-Example
-
+Examples
 ```
 ./svwar -d dictionary.txt 10.0.0.1
 ```
 
-
 The following is an example of the contents of a dictionary file:
-
 ```
 user1
 user2
 user3
 ```
 
-Please refer to the [SecLists](https://github.com/danielmiessler/SecLists) repository for freely available dictionary files.
+For input via STDIN:
+```bash
+echo '1001' | ./svwar -d - 10.0.0.1
+```
 
+Please refer to the [SecLists](https://github.com/danielmiessler/SecLists) repository for freely available dictionary files, or [maskprocessor](https://github.com/hashcat/maskprocessor) for generating combinations for possible extension names for STDIN.
 
 ### Enable Defaults
 This mode helps in enabling the scanning of default extensions like `100`, `1000`, etc. To activate simply pass the `-D` or the `--enabledefaults` switch.
