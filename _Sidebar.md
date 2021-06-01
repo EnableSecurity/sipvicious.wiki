@@ -12,7 +12,7 @@
     - [`svreport` Usage](https://github.com/EnableSecurity/sipvicious/wiki/SVReport-Usage) - Using `svreport`.
     - [`svcrash` FAQs](https://github.com/EnableSecurity/sipvicious/wiki/SVCrash-FAQ) - Solving queries about `svcrash`.
     - [Other FAQs](https://github.com/EnableSecurity/sipvicious/wiki/FAQs) - Answers to your common questions.
-- [Automation](Automation) - SIPVicious OSS for automated testing and integration with CI/CD pipelines.
+- [Automation](Automation) - Automated testing and integration with CI/CD pipelines.
 - Development:
     - [Changelog](https://github.com/EnableSecurity/sipvicious/wiki/ChangeLog) - Tracking changes through the development.
 - Others:
