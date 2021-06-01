@@ -16,6 +16,7 @@ Welcome to the wiki!
     - [`svreport` Usage](https://github.com/EnableSecurity/sipvicious/wiki/SVCrack-Usage) - Using `svreport`.
     - [`svcrash` FAQs](https://github.com/EnableSecurity/sipvicious/wiki/SVCrash-FAQ) - Solving queries about `svcrash`.
     - [Other FAQs](https://github.com/EnableSecurity/sipvicious/wiki/FAQs) - Answers to your questions.
+- [Automation](Automation) - Automating security testing and integration with CI/CD pipelines.
 - Development:
     - [Changelog](https://github.com/EnableSecurity/sipvicious/wiki/ChangeLog) - Tracking changes through the development.
 - Others:
