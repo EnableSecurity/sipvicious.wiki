@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.3.4
+
+* Feature: Exit codes implementation
+* Automated positive/negative testing with GitHub Actions
+* Code refactoring
+
+## v0.3.3
+
+* Feature: Input via STDIN for svcrack and svwar
+* Feature: Full URL format support for svwar and svcrack
+* Code refactoring
+
 ## v0.3.2
 
 * Feature: IPv6 support to svmap
