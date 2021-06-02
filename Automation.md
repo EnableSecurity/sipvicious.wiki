@@ -2,38 +2,19 @@ Since release 0.3.4, SIPVicious OSS provides a new functionality that eases the 
 
 All of three tools provided in the SIPVicious OSS toolset, namely `svmap`, `svcrack` and `svwar` standardize the following exit codes:
 
-<table>
-    <tr>
-        <td align="center"><b>Code</b></td>
-        <td align="center"><b>Description</b></td>
-    </tr>
-    <tr>
-        <td align="center">0</td>
-        <td align="center"><i>hakuna matata</i></td>
-    </tr>
-    <tr>
-        <td align="center">10</td>
-        <td align="center">command syntax or flag related errors</td>
-    </tr>
-    <tr>
-        <td align="center">20</td>
-        <td align="center">catch-all of errors</td>
-    </tr>
-    <tr>
-        <td align="center">30</td>
-        <td align="center">packet drops / network connectivity issues</td>
-    </tr>
-    <tr>
-        <td align="center">40</td>
-        <td align="center">security issue detected</td>
-    </tr>
-</table>
+Code | Description |
+--- | --- 
+0   | _hakuna matata_
+10  | command syntax or flag related errors
+20  | catch-all of errors
+30  | network connectivity problems
+40  | security issue detected
 
 Each tool gives out a specific exit code from the above table after execution. `0` indicates perfect execution cycle. An exit code of `40` indicates that a security issue (username enumeration / cracked password) has been detected. Similarly, `30` indicates that the end target is probably not responding / there were network connectivity problems in between.
 
 > __NOTE__: As an exception `svmap` does not return code `40` since detecting the presence of an element that talks SIP is not deemed as a security issue.
 
-An exemplary way in which the toolset could be integrated is as below (from examples within [`autotest`](https://github.com/EnableSecurity/sipvicious/blob/master/autotest):
+An exemplary way in which the toolset could be integrated is as below (from examples within [`autotest`])(https://github.com/EnableSecurity/sipvicious/blob/master/autotest):
 ```bash
 do_test() {
     $2
