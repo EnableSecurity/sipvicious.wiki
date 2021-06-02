@@ -14,7 +14,7 @@ Each tool gives out a specific exit code from the above table after execution. `
 
 > __NOTE__: As an exception `svmap` does not return code `40` since detecting the presence of an element that talks SIP is not deemed as a security issue.
 
-An exemplary way in which the toolset could be integrated is as below (from examples within [`autotest`])(https://github.com/EnableSecurity/sipvicious/blob/master/autotest):
+An exemplary way in which the toolset could be integrated is as below (from examples within [`autotest`](https://github.com/EnableSecurity/sipvicious/blob/master/autotest)):
 ```bash
 do_test() {
     $2
