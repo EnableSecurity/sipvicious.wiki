@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.5
+
+* Bug fix: accept IPv6 literals and bracketed IPv6 URIs consistently in svwar and svcrack
+* Bug fix: accept bracketed IPv6 literals and reject URI syntax cleanly in svmap
+* Tests: add target parsing coverage for IPv6 input forms
+* Documentation: clarify IPv6 target syntax across README, usage pages, and man pages
+
 ## v0.3.4
 
 * Feature: Exit codes implementation
