@@ -18,6 +18,8 @@ Usage: ./svwar [options] target
 examples:
 ./svwar -e100-999 10.0.0.1
 ./svwar -d dictionary.txt udp://10.0.0.2:5080
+./svwar -6 -e2000 2001:db8::10
+./svwar -6 -e2000 udp://[2001:db8::10]:5060
 
 
 Options:
@@ -98,9 +100,10 @@ To specify a hostname instead of the IP:
 ```
 ./svwar siphost.com
 ```
-To specify an IPv6 address instead, use the `-6` option:
+To specify an IPv6 address instead, use the `-6` option. `svwar` accepts either a bare IPv6 literal or a UDP URI with a bracketed IPv6 host:
 ```
 ./svwar -6 fe80::6ca6:57ff:fecf:a43f
+./svwar -6 udp://[2001:db8::10]:5060
 ```
 
 ## Options

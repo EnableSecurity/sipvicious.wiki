@@ -24,6 +24,8 @@ sipvicious_svmap 10.0.0.1-10.0.0.255 172.16.131.1 sipvicious.org/22 10.0.1.1/241
 sipvicious_svmap -s session1 --randomize 10.0.0.1/8
 sipvicious_svmap --resume session1 -v
 sipvicious_svmap -p5060-5062 10.0.0.3-20 -m INVITE
+sipvicious_svmap -6 -p 5060 2001:db8::10
+sipvicious_svmap -6 -p 5060 [2001:db8::10]
 
 
 
@@ -146,7 +148,12 @@ If however, you would like to scan a range randomly:
 Scanning an IPv6 address requires the `-6` flag:
 ```
 ./svmap -6 fe80::6ca6:57ff:fecf:a43f
+./svmap -6 [2001:db8::10]
 ```
+
+`svmap` accepts bare or bracketed IPv6 literals when used with `-6`. URI syntax such as `udp://[2001:db8::10]:5060` is intentionally not supported in `svmap`; use `-p` to choose the destination port instead.
+
+Randomized IPv6 scans are not supported.
 
 ## Options
 

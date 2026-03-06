@@ -6,6 +6,8 @@ SVCrack is another tool of the sipvicious toolset which allows you to crack the 
 examples:
 sipvicious_svcrack -u100 -d dictionary.txt udp://10.0.0.1:5080
 sipvicious_svcrack -u100 -r1-9999 -z4 10.0.0.1
+sipvicious_svcrack -6 -u1000 -r1500-1500 2001:db8::10
+sipvicious_svcrack -6 -u1000 -r1500-1500 udp://[2001:db8::10]:5060
 
 
 Options:
@@ -87,9 +89,10 @@ To specify a hostname instead of the IP:
 ```
 ./svcrack siphost.com -u 100
 ```
-To use a IPv6 address as a target, specify the `-6` switch:
+To use an IPv6 address as a target, specify the `-6` switch. `svcrack` accepts either a bare IPv6 literal or a UDP URI with a bracketed IPv6 host:
 ```
 ./svcrack -6 fe80::6ca6:57ff:fecf:a43f -u 100
+./svcrack -6 udp://[2001:db8::10]:5060 -u 100
 ```
 
 ## Options
