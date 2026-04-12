@@ -59,7 +59,7 @@ Options:
   -T TEMPLATE, --template=TEMPLATE
                         A format string which allows us to specify a template
                         for the extensions                       example
-                        svwar.py -e 1-999 --template="123%#04i999" would scan
+                        sipvicious_svwar -e 1-999 --template="123%#04i999" would scan
                         between 1230001999 to 1230999999"
   --maximumtime=MAXIMUMTIME
                         Maximum time in seconds to keep sending requests
@@ -82,17 +82,17 @@ Options:
 
 Example:
 ```
-./svcrack 10.0.0.1 -u 100
-./svcrack udp://10.0.0.1:5080 -u 100
+sipvicious_svcrack 10.0.0.1 -u 100
+sipvicious_svcrack udp://10.0.0.1:5080 -u 100
 ```
 To specify a hostname instead of the IP:
 ```
-./svcrack siphost.com -u 100
+sipvicious_svcrack siphost.com -u 100
 ```
 To use an IPv6 address as a target, specify the `-6` switch. `svcrack` accepts either a bare IPv6 literal or a UDP URI with a bracketed IPv6 host:
 ```
-./svcrack -6 fe80::6ca6:57ff:fecf:a43f -u 100
-./svcrack -6 udp://[2001:db8::10]:5060 -u 100
+sipvicious_svcrack -6 fe80::6ca6:57ff:fecf:a43f -u 100
+sipvicious_svcrack -6 udp://[2001:db8::10]:5060 -u 100
 ```
 
 ## Options
@@ -102,17 +102,17 @@ To use an IPv6 address as a target, specify the `-6` switch. `svcrack` accepts e
 
 Example
 ```
-./svcrack -s session1 10.0.0.1 -u 100
+sipvicious_svcrack -s session1 10.0.0.1 -u 100
 ```
 This also serves the purpose of being compatible with the input and resume options.
 
 ### Resume
 
-Resumes a previously incomplete session. To list sessions make use of "svreport.py list". When a session is saved, svcrack will periodically save the current state and also save the state upon exit.  
+Resumes a previously incomplete session. To list sessions make use of `sipvicious_svreport list`. When a session is saved, svcrack will periodically save the current state and also save the state upon exit.  
 
 Example
 ```
-./svcrack --resume session1 -u 100
+sipvicious_svcrack --resume session1 -u 100
 ```
 
 ### Destination port
@@ -121,7 +121,7 @@ By default, most SIP devices listen on the udp port 5060. However some SIP phone
 
 Example
 ```
-./svcrack -p5061 10.0.0.1 -u 100
+sipvicious_svcrack -p5061 10.0.0.1 -u 100
 ```
 
 ### Timeout or Select time
@@ -130,7 +130,7 @@ This option allows you to specify the timeout for the select() function. If the 
 
 Example
 ```
-./svcrack -t 0.1 10.0.0.1 -u 100
+sipvicious_svcrack -t 0.1 10.0.0.1 -u 100
 ```
 
 ### Compact mode
@@ -139,7 +139,7 @@ SIP supports compact mode, where some headers can be written in short form. By d
 
 Example
 ```
-./svcrack -c 10.0.0.1 -u 100
+sipvicious_svcrack -c 10.0.0.1 -u 100
 ```
 
 ### Method
@@ -148,7 +148,7 @@ By default, war uses the REGISTER method. However some devices might not reveal 
 
 Example
 ```
-./svcrack -m INVITE 10.0.0.1 -u 100
+sipvicious_svcrack -m INVITE 10.0.0.1 -u 100
 ```
 
 ### Verbose
@@ -156,14 +156,14 @@ The verbose gives you more info. If you need to view all debug information, then
 
 Example
 ```
-./svcrack -vv 10.0.0.1 -u 100
+sipvicious_svcrack -vv 10.0.0.1 -u 100
 ```
 
 ### Quiet
 Quiet mode does not print anything except for critical errors. Be sure to save to a session if you want to still view the results later on.
 Example
 ```
-./svcrack -q 10.0.0.1 -u 100
+sipvicious_svcrack -q 10.0.0.1 -u 100
 ```
 
 ### Report Back
@@ -172,7 +172,7 @@ This option allows the end user to send a bug report to the author.
 
 Example
 ```
-./svcrack -R 10.0.0.1 -s test -u 100
+sipvicious_svcrack -R 10.0.0.1 -s test -u 100
 ```
 
 ### Force scan
@@ -181,7 +181,7 @@ svcrack does a sanity check before it starts scanning, to make sure that a PBX s
 
 Example
 ```
-./svcrack --force 10.0.0.1 -u 100
+sipvicious_svcrack --force 10.0.0.1 -u 100
 ```
 
 ### Extension range mode
@@ -190,7 +190,7 @@ By default svcrack will try to guess numeric ranges between 100 and 999. You can
 
 Example
 ```
-./svcrack -e 1-99,1000-9999,150-200 1.0.0.1 -u 100
+sipvicious_svcrack -e 1-99,1000-9999,150-200 1.0.0.1 -u 100
 ```
 
 ### Zero padding
@@ -199,7 +199,7 @@ When making use of the extension range mode, possible extension numbers can be p
 
 Example
 ```
-./svcrack -z4 -e1-9999 10.0.0.1 -u 100
+sipvicious_svcrack -z4 -e1-9999 10.0.0.1 -u 100
 ```
 
 ### Dictionary guessing mode
@@ -208,7 +208,7 @@ Dictionary refers to a text file with a list of possible passwords. You can spec
 
 Example
 ```
-./svcrack -d dictionary.txt 10.0.0.1 -u 100
+sipvicious_svcrack -d dictionary.txt 10.0.0.1 -u 100
 ```
 
 The following is an example of the contents of a dictionary file:
@@ -226,7 +226,7 @@ abc123
 
 For input via STDIN:
 ```bash
-echo '1001' | ./svcrack -d - 10.0.0.1 -u 100
+echo '1001' | sipvicious_svcrack -d - 10.0.0.1 -u 100
 ```
 
 Please refer to the [SecLists](https://github.com/danielmiessler/SecLists) repository for freely available dictionary files, or [maskprocessor](https://github.com/hashcat/maskprocessor) for generating combinations for possible extension names for STDIN.
@@ -235,26 +235,26 @@ Please refer to the [SecLists](https://github.com/danielmiessler/SecLists) repos
 
 Nonce reuse refers to the replay attack technique which could be used to speed up the cracking process:
 ```
-./svcrack -u 100 -n 10.0.0.1
+sipvicious_svcrack -u 100 -n 10.0.0.1
 ```
 
 ### Enable Defaults
 
 This option allows scanning for default passwords/weak passwords. Can be activated using the `-D` or the `--enabledefaults` switch.
 ```
-./svcrack -u 100 -D 10.0.0.1
+sipvicious_svcrack -u 100 -D 10.0.0.1
 ```
 
 ### Maximum Time
 
 This option decides on what is the max. time to keep sending requests before a response is received.
 ```
-./svcrack --maximumtime 2 -u 100 10.0.0.1
+sipvicious_svcrack --maximumtime 2 -u 100 10.0.0.1
 ```
 
 ### Further examples
 
 Scan from 00000 to 99999 using padding, and save the session to 'session1':
 ```
-./svcrack -s session1 -e0-99999 -z5 10.0.0.1 -u 100
+sipvicious_svcrack -s session1 -e0-99999 -z5 10.0.0.1 -u 100
 ```

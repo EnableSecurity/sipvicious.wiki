@@ -14,12 +14,12 @@
 ### `svwar` Usage
 
 ```
-Usage: ./svwar [options] target
+Usage: sipvicious_svwar [options] target
 examples:
-./svwar -e100-999 10.0.0.1
-./svwar -d dictionary.txt udp://10.0.0.2:5080
-./svwar -6 -e2000 2001:db8::10
-./svwar -6 -e2000 udp://[2001:db8::10]:5060
+sipvicious_svwar -e100-999 10.0.0.1
+sipvicious_svwar -d dictionary.txt udp://10.0.0.2:5080
+sipvicious_svwar -6 -e2000 2001:db8::10
+sipvicious_svwar -6 -e2000 udp://[2001:db8::10]:5060
 
 
 Options:
@@ -68,7 +68,7 @@ Options:
   -T TEMPLATE, --template=TEMPLATE
                         A format string which allows us to specify a template
                         for the extensions                       example
-                        svwar.py -e 1-999 --template="123%#04i999" would scan
+                        sipvicious_svwar -e 1-999 --template="123%#04i999" would scan
                         between 1230001999 to 1230999999"
   -D, --enabledefaults  Scan for default / typical extensions such as
                         1000,2000,3000 ... 1100, etc. This option is off by
@@ -91,19 +91,19 @@ Options:
 #### Examples
 
 ```
-./svwar 10.0.0.1 
-./svwar udp://10.0.0.1:5080
+sipvicious_svwar 10.0.0.1 
+sipvicious_svwar udp://10.0.0.1:5080
 ```
 
 To specify a hostname instead of the IP:
 
 ```
-./svwar siphost.com
+sipvicious_svwar siphost.com
 ```
 To specify an IPv6 address instead, use the `-6` option. `svwar` accepts either a bare IPv6 literal or a UDP URI with a bracketed IPv6 host:
 ```
-./svwar -6 fe80::6ca6:57ff:fecf:a43f
-./svwar -6 udp://[2001:db8::10]:5060
+sipvicious_svwar -6 fe80::6ca6:57ff:fecf:a43f
+sipvicious_svwar -6 udp://[2001:db8::10]:5060
 ```
 
 ## Options
@@ -114,18 +114,18 @@ The save option allows users to store the current session properties to a databa
 Example
 
 ```
-./svwar -s session1 10.0.0.1
+sipvicious_svwar -s session1 10.0.0.1
 ```
 
 This also serves the purpose of being compatible with the input and resume options.
 
 ### Resume
-Resumes a previously incomplete session. To list sessions make use of "svreport.py list". When a session is saved, svwar will periodically save the current state and also save the state upon exit.
+Resumes a previously incomplete session. To list sessions make use of `sipvicious_svreport list`. When a session is saved, svwar will periodically save the current state and also save the state upon exit.
 
 Example
 
 ```
-./svwar --resume session1
+sipvicious_svwar --resume session1
 ```
 
 ### Destination port
@@ -133,7 +133,7 @@ By default, most SIP devices listen on the udp port 5060. However some SIP phone
 
 Example
 ```
-./svwar -p5061 10.0.0.1
+sipvicious_svwar -p5061 10.0.0.1
 ```
 
 ### Timeout or Select time
@@ -142,7 +142,7 @@ This option allows you to specify the timeout for the select() function. If the 
 Example
 
 ```
-./svwar -t 0.1 10.0.0.1
+sipvicious_svwar -t 0.1 10.0.0.1
 ```
 
 ### Compact mode
@@ -151,7 +151,7 @@ SIP supports compact mode, where some headers can be written in short form. By d
 Example
 
 ```
-./svwar -c 10.0.0.1
+sipvicious_svwar -c 10.0.0.1
 ```
 
 ### Method
@@ -160,7 +160,7 @@ By default, war uses the REGISTER method. However some devices might not reveal 
 Example
 
 ```
-./svwar -m INVITE 10.0.0.1
+sipvicious_svwar -m INVITE 10.0.0.1
 ```
 
 ### Verbose
@@ -169,7 +169,7 @@ The verbose gives you more info. If you need to view all debug information, then
 Example
 
 ```
-./svwar -vv 10.0.0.1
+sipvicious_svwar -vv 10.0.0.1
 ```
 
 ### Quiet
@@ -178,7 +178,7 @@ Quiet mode does not print anything except for critical errors. Be sure to save t
 Example
 
 ```
-./svwar -q 10.0.0.1
+sipvicious_svwar -q 10.0.0.1
 ```
 
 ### Report Back
@@ -187,7 +187,7 @@ This option allows the end user to send a bug report to the author
 Example
 
 ```
-./svwar -R 10.0.0.1 -s test
+sipvicious_svwar -R 10.0.0.1 -s test
 ```
 
 ### Force scan
@@ -196,7 +196,7 @@ Svwar does a sanity check before it starts scanning, to make sure that a PBX ser
 Example
 
 ```
-./svwar --force 10.0.0.1
+sipvicious_svwar --force 10.0.0.1
 ```
 
 ### Extension range mode
@@ -206,7 +206,7 @@ start-end,start2-end2,start3-end3,...
 Example
 
 ```
-./svwar -e 1-99,1000-9999,150-200 1.0.0.1
+sipvicious_svwar -e 1-99,1000-9999,150-200 1.0.0.1
 ```
 
 ### Zero padding
@@ -215,7 +215,7 @@ When making use of the extension range mode, possible extension numbers can be p
 Example
 
 ```
-./svwar -z4 -e1-9999 10.0.0.1
+sipvicious_svwar -z4 -e1-9999 10.0.0.1
 ```
 
 ### Dictionary guessing mode
@@ -223,7 +223,7 @@ Dictionary refers to a text file with a list of possible extension names. You ca
 
 Examples
 ```
-./svwar -d dictionary.txt 10.0.0.1
+sipvicious_svwar -d dictionary.txt 10.0.0.1
 ```
 
 The following is an example of the contents of a dictionary file:
@@ -235,7 +235,7 @@ user3
 
 For input via STDIN:
 ```bash
-echo '1001' | ./svwar -d - 10.0.0.1
+echo '1001' | sipvicious_svwar -d - 10.0.0.1
 ```
 
 Please refer to the [SecLists](https://github.com/danielmiessler/SecLists) repository for freely available dictionary files, or [maskprocessor](https://github.com/hashcat/maskprocessor) for generating combinations for possible extension names for STDIN.
@@ -245,7 +245,7 @@ This mode helps in enabling the scanning of default extensions like `100`, `1000
 
 Example
 ```
-./svwar -D 10.0.0.1
+sipvicious_svwar -D 10.0.0.1
 ```
 
 ### Maximum Time
@@ -253,13 +253,13 @@ This argument specifies the maximum time to keep sending requests until a respon
 
 Example
 ```
-./svwar --maximumtime 2 10.0.0.1
+sipvicious_svwar --maximumtime 2 10.0.0.1
 ```
 
 ### Domain 
 This switch helps in the assigning of a domain name forcefully for the SIP message. 
 ```
-./svwar --domain siphost.com 10.0.0.1
+sipvicious_svwar --domain siphost.com 10.0.0.1
 ```
 
 ## Further examples
@@ -267,11 +267,11 @@ This switch helps in the assigning of a domain name forcefully for the SIP messa
 Scan from 00000 to 99999 using padding, and save the session to 'session1':
 
 ```
-./svwar -s session1 -e0-99999 -z5 10.0.0.1
+sipvicious_svwar -s session1 -e0-99999 -z5 10.0.0.1
 ```
 
 Scanning for extensions using a dictionary file with verbose enabled:
 
 ```
-./svwar -d dictionary.txt 10.0.0.1  -v
+sipvicious_svwar -d dictionary.txt 10.0.0.1  -v
 ```

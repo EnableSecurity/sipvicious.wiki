@@ -1,12 +1,12 @@
 ## `svcrash` FAQ - frequently asked questions
 
-#### What does `svcrash.py` do?
+#### What does `sipvicious_svcrash` do?
 
-It sends a SIP message response to `svwar.py` which triggers an unhandled exception. This may allow victims of SIP floods due to attackers using `svwar.py` to mitigate the attack temporarily. The bug in `svwar.py` was also fixed. Additionally, the behavior that allowed it to keep sending messages even when not responses are received was also changed.
+It sends a SIP message response to `sipvicious_svwar` which triggers an unhandled exception. This may allow victims of SIP floods due to attackers using `sipvicious_svwar` to mitigate the attack temporarily. The bug in `sipvicious_svwar` was also fixed. Additionally, the behavior that allowed it to keep sending messages even when not responses are received was also changed.
 
 #### Does SIPVicious have a backdoor?
 
-Nope - no backdoors. The code is open source and open to inspection. It did have a bug that causes a crash when handling malformed tags. This is what `svcrash.py` abuses.
+Nope - no backdoors. The code is open source and open to inspection. It did have a bug that causes a crash when handling malformed tags. This is what `sipvicious_svcrash` abuses.
 
 #### I do not think this is the right solution. Don't you?
 
@@ -35,12 +35,12 @@ If what attackers want is to DoS (bandwidth saturation attack) a network, then t
 
 Yep! Hopefully those attackers are also smart enough to know that flooding a network is not the way to make phonecalls for free. Heck, I hope they get a real job and stop bothering your network ;-)
 
-The tool `svcrash.py` is meant to temporarily stop network floods caused by old versions of unmodified SIPVicious.
+The tool `sipvicious_svcrash` is meant to temporarily stop network floods caused by old versions of unmodified SIPVicious.
 
 #### Can I use the tool for fun?
 
 I suppose you could seriously mess up some penetration testers :->
 
-#### How can I start svcrash.py automatically on bootup?
+#### How can I start `sipvicious_svcrash` automatically on bootup?
 
 I suggest that you consult your server documentation. Every OS and Linux distribution, BSD flavor etc has its interesting tidbits.

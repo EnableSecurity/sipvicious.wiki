@@ -88,67 +88,67 @@ Options:
 To specify a range of IP address, one can make use of the CIDR notation. For example to scan the 1.1.1.0 subnet one would run the following command:
 
 ```
-./svmap 1.1.1.1/24
+sipvicious_svmap 1.1.1.1/24
 ```
 
 You can also specify a name instead of an IP address:
 
 ```
-./svmap sipvicious.org
+sipvicious_svmap sipvicious.org
 ```
 
 .. and also use CIDR notation with the name:
 
 ```
-./svmap sipvicious.org/24
+sipvicious_svmap sipvicious.org/24
 ```
 
 Scanning first 20 IPs:
 
 ```
-./svmap --first 20 sipvicious.org/24
+sipvicious_svmap --first 20 sipvicious.org/24
 ```
 
 Another way of specifying a custom range is to make use of "-", for example:
 
 ```
-./svmap 1.1.1.50-1.1.1.60
+sipvicious_svmap 1.1.1.50-1.1.1.60
 ```
 
 Or you could use a shorter method:
 
 ```
-./svmap 1.1.1.1-20
+sipvicious_svmap 1.1.1.1-20
 ```
 
 Could also use a wildcard:
 
 ```
-./svmap 1.1.*.*
+sipvicious_svmap 1.1.*.*
 ```
 
 And Finally one can combine any of these methods:
 
 ```
-./svmap 1.1.1.1-20 1.1.2.* sipvicious.org/24
+sipvicious_svmap 1.1.1.1-20 1.1.2.* sipvicious.org/24
 ```
 
 If you would like to randomly scan internet ranges, the syntax is:
 
 ```
-./svmap --randomscan
+sipvicious_svmap --randomscan
 ```
 
 If however, you would like to scan a range randomly:
 
 ```
-./svmap --randomize sipvicious.org/24
+sipvicious_svmap --randomize sipvicious.org/24
 ```
 
 Scanning an IPv6 address requires the `-6` flag:
 ```
-./svmap -6 fe80::6ca6:57ff:fecf:a43f
-./svmap -6 [2001:db8::10]
+sipvicious_svmap -6 fe80::6ca6:57ff:fecf:a43f
+sipvicious_svmap -6 [2001:db8::10]
 ```
 
 `svmap` accepts bare or bracketed IPv6 literals when used with `-6`. URI syntax such as `udp://[2001:db8::10]:5060` is intentionally not supported in `svmap`; use `-p` to choose the destination port instead.
@@ -163,16 +163,16 @@ The save option allows users to store the current session properties to a databa
 Example:
 
 ```
-./svmap -s session1 1.0.0.1/8
+sipvicious_svmap -s session1 1.0.0.1/8
 ```
 
 This also serves the purpose of being compatible with the input and resume options.
 
 ### Resume
-Resumes a previously incomplete session. To list sessions make use of `./svreport.py list`. When a session is saved, svmap will periodically save the current state and also save the state upon exit.
+Resumes a previously incomplete session. To list sessions make use of `sipvicious_svreport list`. When a session is saved, svmap will periodically save the current state and also save the state upon exit.
 
 ```
-./svmap --resume session1
+sipvicious_svmap --resume session1
 ```
 
 ### Input
@@ -181,103 +181,103 @@ The input option accepts previous sessions as input. Make use of `svreport` to l
 One particular usage example is to scan for SIP devices using default options. Then at a given time scan for the SIP devices found in the previous scan using the INVITE method, which can get all the scanned devices to ring at the same time.
 
 ```
-./svmap -i session1 -v
+sipvicious_svmap -i session1 -v
 ```
 
 ### Random Scan
 The `--randomscan` option scans internet ranges to SIP devices. It avoids non routable (internal and reserved) IP addresses.
 
 ```
-./svmap --randomscan
+sipvicious_svmap --randomscan
 ```
 
 ### Randomize Scan
 The `--randomize` option randomizes the given ranges of IPs instead of scanning sequentially.
 
 ```
-./svmap 1.0.0.1/24 --randomize
+sipvicious_svmap 1.0.0.1/24 --randomize
 ```
 
 ### Destination port
 By default, most SIP devices listen on the UDP port 5060. However some SIP phones might listen on a high port. For example, X-lite is known to listen on "random" high ports. In that case, you can use ranges of ports to find out the port on which the SIP device is listening on.
 
 ```
-./svmap -p5061,5080-5090 10.0.0.1-2
+sipvicious_svmap -p5061,5080-5090 10.0.0.1-2
 ```
 
 ### Source port
 By default, svmap listens on udp port 5060. However there are times when that port is already taken and svmap cannot bind on the default port. When this is the case, SIPVicious tools will listen on the next available port. However, in the case that one wishes to specify a port, one can make use of the -P option to specify another udp port to bind to.
 
 ```
-./svmap -P5666 10.0.0.1
+sipvicious_svmap -P5666 10.0.0.1
 ```
 
 ### Timeout or Select time
 This option allows you to specify the timeout for the select() function. If the network is slow, then it is recommended that you set this to something higher than the default. The default is 0.005. Try with 0.01 first, and start increasing.
 
 ```
-./svmap -t 0.1 1.1.1.1
+sipvicious_svmap -t 0.1 1.1.1.1
 ```
 
 ### Compact mode
 SIP supports compact mode, where some headers can be written in short form. By default this is disabled because some devices might not support it.
 
 ```
-./svmap -c 101.10.1.1
+sipvicious_svmap -c 101.10.1.1
 ```
 
 ### Method
 By default, svmap uses the OPTIONS method. However some devices might not support this method (even though they should). You may specify a different method to scan with, such as REGISTER and INVITE. Note that INVITE can be noisy and generate a "ring" at the other end.  For a list of method consult with the relevant RFCs or the [wikipedia page](http://en.wikipedia.org/wiki/SIP_Requests).
 
 ```
-./svmap -m INVITE 1.1.1.1
+sipvicious_svmap -m INVITE 1.1.1.1
 ```
 
 ### External IP
 This option allows you to specify the external IP address which is used in the SIP request itself.
 
 ```
-./svmap -x 88.11.1.1 1.1.1.1
+sipvicious_svmap -x 88.11.1.1 1.1.1.1
 ```
 
 ### Binding IP
 This option allows you to specify the IP to bind to.
 
 ```
-./svmap -b 127.0.0.1 127.0.0.1
+sipvicious_svmap -b 127.0.0.1 127.0.0.1
 ```
 
 ### Verbose
 The verbose gives you more info. If you need to view all debug information, then specify -vv instead of -v.
 
 ```
-./svmap -vv 1.1.1.1
+sipvicious_svmap -vv 1.1.1.1
 ```
 
 ### Quiet
 Quiet mode does not print anything except for critical errors. Be sure to save to a session if you want to still view the results later on.
 
 ```
-./svmap -q 10.1.1.1
+sipvicious_svmap -q 10.1.1.1
 ```
 
 ### Report Back
 This option allows the end user to send a bug report to the author.
 
 ```
-./svmap -R 1.1.1.1
+sipvicious_svmap -R 1.1.1.1
 ```
 
 ### SRV Records
 This option allows you to identify and scan using SRV records. Use the `--srv` switch to activate this mode.
 ```
-./svmap --srv sipvicious.org
+sipvicious_svmap --srv sipvicious.org
 ```
 
 ### From Name
 This option allow you use a specific name/address in the `From` header while crafting a SIP message.
 ```
-./svmap --fromname s1p-h4x0r 10.0.0.1
+sipvicious_svmap --fromname s1p-h4x0r 10.0.0.1
 ```
 
 ## Further examples
@@ -285,23 +285,23 @@ This option allow you use a specific name/address in the `From` header while cra
 Scan a subnet with verbose mode:
 
 ```
-./svmap 10.0.0.1/24 -v
+sipvicious_svmap 10.0.0.1/24 -v
 ```
 
 Scan a subnet running compact mode on port range 1024-2080:
 
 ```
-./svmap 10.0.0.1/24 -p1024-2080 -c
+sipvicious_svmap 10.0.0.1/24 -p1024-2080 -c
 ```
 
 Scan a subnet and save the results to a session named "scan1":
 
 ```
-./svmap -s scan1 10.0.0.1/24
+sipvicious_svmap -s scan1 10.0.0.1/24
 ```
 
 Scan a list of previously scanned hosts and make use of the INVITE method:
 
 ```
-./svmap -i scan1 -m INVITE
+sipvicious_svmap -i scan1 -m INVITE
 ```

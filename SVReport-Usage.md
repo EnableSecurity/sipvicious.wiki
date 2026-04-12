@@ -4,7 +4,7 @@
 
 ### `svreport` usage
 ```
-Usage: ./svreport [command] [options]
+Usage: sipvicious_svreport [command] [options]
 
 Supported commands:
 
@@ -16,9 +16,9 @@ Supported commands:
 
 examples:
 
-      svreport.py list
-      svreport.py export -f pdf -o scan1.pdf -s scan1
-      svreport.py delete -s scan1
+      sipvicious_svreport list
+      sipvicious_svreport export -f pdf -o scan1.pdf -s scan1
+      sipvicious_svreport delete -s scan1
 
 Options:
   --version             show program's version number and exit
@@ -40,19 +40,19 @@ Options:
 ```
 You can list all scans using:
 ```
-./svreport list
+sipvicious_svreport list
 ```
 You can export a specific scan using:
 ```
-./svreport export -f pdf -o scan1.pdf -s scan1
+sipvicious_svreport export -f pdf -o scan1.pdf -s scan1
 ```
 You can delete a scan from db using:
 ```
-./svreport delete -s scan1
+sipvicious_svreport delete -s scan1
 ```
 You can display statistics of your previous scans using:
 ```
-./svreport stats ...
+sipvicious_svreport stats ...
 ```
 
 ## Options
@@ -60,29 +60,29 @@ You can display statistics of your previous scans using:
 ### Session Type
 Specifying the type of session you want to see/generate reports of. Takes input in one of the three options: `svmap`, `svwar` and `svcrack`. Additionally if the input doesn't match the above, it will try finding the best match scenario.
 ```
-./svreport ... -t svmap ...
+sipvicious_svreport ... -t svmap ...
 ```
 
 ### Session Name
 Specifying the name of the session explicitly. If you have saved a scan given a name to it, you can use the name to generate a report based on that specific scan.
 ```
-./svreport ... -s session1 ...
+sipvicious_svreport ... -s session1 ...
 ```
 
 ### Format
 You can use the format to generate the type of output file you want. Can be wither of the following options: `stdout`, `pdf`, `xml`, `txt` or `csv`.
 ```
-./svreport export -f pdf -s session1 ...
+sipvicious_svreport export -f pdf -s session1 ...
 ```
 
 ### Filename
 Filename specifies the name of the file you want as output.
 ```
-./svreport export -f pdf -s session1 -o report1 ...
+sipvicious_svreport export -f pdf -s session1 -o report1 ...
 ```
 
 ### Counting Stats
 Enabled using the `-c` switch. This option can be used with the `list` command to count the number of entries/scans performed.
 ```
-./svreport list -c ...
+sipvicious_svreport list -c ...
 ```

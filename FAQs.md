@@ -25,7 +25,7 @@ This is similar to the previous question.
 Example:
 
 
-    ./svwar.py target -e 1001-1010
+    sipvicious_svwar target -e 1001-1010
     ERROR:TakeASip:SIP server replied with an authentication request for an unknown extension. Set --force to force a scan.
     WARNING:root:found nothing
 
@@ -38,7 +38,7 @@ A number of PBX systems don't follow the SIP RFC and have implemented protection
 
 Once that protection is enabled, `svwar` does not work by default. Note that other enumeration methods may still exist.
 
-#### Why does `svcrack.py` send so many REGISTER messages for the same extensions but only few of them actually trying Auth?
+#### Why does `sipvicious_svcrack` send so many REGISTER messages for the same extensions but only few of them actually trying Auth?
 
 This is done to generate a new nonce because on some systems, the nonce expires. However not all servers expire the nonce so if you would like to reuse the nonce, `svcrack` has an option `-n`.
 

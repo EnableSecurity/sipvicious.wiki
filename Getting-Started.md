@@ -26,7 +26,7 @@ I'll assume that your network is on the `192.168.1` subnet from now on. Replace 
 First run svmap against your subnet to find your Asterisk box:
 
 ```
-[you@box sipvicious]$ ./svmap 192.168.1.1/24
+[you@box sipvicious]$ sipvicious_svmap 192.168.1.1/24
 
 +--------------------+--------------+
 | SIP Device         | User Agent   |
@@ -40,7 +40,7 @@ You should get results similar to the above. If not, make sure that you're scann
 To identify the extensions that you created previously:
 
 ```
-[you@box sipvicious]$ ./svwar 192.168.1.103
+[you@box sipvicious]$ sipvicious_svwar 192.168.1.103
 
 +-----------+----------------+
 | Extension | Authentication |
@@ -55,7 +55,7 @@ As you can see, extension 101 does not require authentication.
 Finally to crack the password for 100, we just run the following command:
 
 ```
-[you@box sipvicious]$ ./svcrack 192.168.1.103 -u 100
+[you@box sipvicious]$ sipvicious_svcrack 192.168.1.103 -u 100
 
 +-----------+----------+
 | Extension | Password |
@@ -67,7 +67,7 @@ Finally to crack the password for 100, we just run the following command:
 To crack an alphanumeric password we need to make use of a dictionary file. Create a text file called "dictionary.txt" containing your password.
 
 ```
-[you@box sipvicious]$ ./svcrack 192.168.1.103 -u 123 -d dictionary.txt
+[you@box sipvicious]$ sipvicious_svcrack 192.168.1.103 -u 123 -d dictionary.txt
 
 +-----------+----------+
 | Extension | Password |
@@ -77,4 +77,3 @@ To crack an alphanumeric password we need to make use of a dictionary file. Crea
 ```
 
 Following that, you can make use of the credentials by making use of a SIP softphone of your choice.
-
