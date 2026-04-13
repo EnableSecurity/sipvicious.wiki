@@ -3,7 +3,7 @@
 ## What is SIPVicious?
 
 SIPVicious suite is a set of tools that can be used to audit SIP based VoIP systems.
-It currently consists of four tools:
+It currently consists of five tools:
 * svmap - this is a sip scanner. Lists SIP devices found on an IP range
 * svwar - identifies active extensions on a PBX
 * svcrack - an online password cracker for SIP PBX
@@ -14,7 +14,7 @@ It currently consists of four tools:
 
 ### Python
 
-SIPVicious works on any system that with a standard Python 3 interpreter.
+SIPVicious works on any system with a standard Python 3 interpreter.
 
 ### Operating System
 
@@ -27,8 +27,10 @@ Feel free to [report](https://github.com/enablesecurity/sipvicious/issues/) any 
 
 ### Dependencies
 
-SIPVicious doesn't have any dependencies as such. Apart from in-built libraries, only `svcrash` requires an external library:
-- [scapy](https://pypi.org/project/scapy/) - For crafting queries to crash the SIPVicious toolset.
+SIPVicious mostly relies on the Python standard library, but some features need extra packages:
+- [scapy](https://pypi.org/project/scapy/) - Required for `sipvicious_svcrash --auto` and other packet-spoofing workflows.
+- [reportlab](https://pypi.org/project/reportlab/) - Required to export reports as PDF with `sipvicious_svreport`.
+- [dnspython](https://pypi.org/project/dnspython/) - Required for SRV lookups with `sipvicious_svmap --srv`.
 
 Rest of the Python libraries used by `sipvicious` are standard libraries which come pre-installed with a Python 3.x interpreter.
 
@@ -46,11 +48,7 @@ For other distros, you got 2 options:
     ```
     - Setup the tool:
     ```
-    python setup.py install
-    ```
-    - If that fails (e.g. due to a bug in setuptools) run this instead:
-    ```
-    pip3 install .
+    python3 -m pip install .
     ```
     - Fire-up the scripts one by one:
     ```
@@ -61,6 +59,6 @@ For other distros, you got 2 options:
     sipvicious_svreport --help
     ```
 - Installing via `pip`:
-    - Simply using `pip install sipvicious` should do.
+    - Simply using `python3 -m pip install sipvicious` should do.
 
 For more info on getting started, head over to the [Getting Started](https://github.com/enablesecurity/sipvicious/wiki/Getting-Started) section.

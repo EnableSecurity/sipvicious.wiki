@@ -227,7 +227,7 @@ sipvicious_svmap -c 101.10.1.1
 ```
 
 ### Method
-By default, svmap uses the OPTIONS method. However some devices might not support this method (even though they should). You may specify a different method to scan with, such as REGISTER and INVITE. Note that INVITE can be noisy and generate a "ring" at the other end.  For a list of method consult with the relevant RFCs or the [wikipedia page](http://en.wikipedia.org/wiki/SIP_Requests).
+By default, svmap uses the OPTIONS method. However some devices might not support this method (even though they should). You may specify a different method to scan with, such as REGISTER and INVITE. Note that INVITE can be noisy and generate a "ring" at the other end. For a list of methods, consult the relevant RFCs or the [Wikipedia page](https://en.wikipedia.org/wiki/SIP_Requests).
 
 ```
 sipvicious_svmap -m INVITE 1.1.1.1

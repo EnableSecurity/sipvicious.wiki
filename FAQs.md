@@ -50,7 +50,7 @@ In the case of `svmap`, `svwar` and `svcrack`, the data is stored in the tags in
 
 #### I have a question about `svcrash`
 
-Check out the [`svcrash` FAQ](https://github.com/EnableSecurity/sipvicious/wiki/SvcrashFrequentlyAskedQuestions)
+Check out the [`svcrash` FAQ](https://github.com/EnableSecurity/sipvicious/wiki/SVCrash-FAQ)
 
 #### Why is my question not here?
 

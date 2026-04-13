@@ -155,7 +155,7 @@ sipvicious_svwar -c 10.0.0.1
 ```
 
 ### Method
-By default, war uses the REGISTER method. However some devices might not reveal existing extensions through this method. You may specify a different method to scan with, such as OPTIONS and INVITE. Note that INVITE can be noisy and generate a "ring" at the other end.  For a list of method consult with the relevant RFCs or the [wikipedia page](http://en.wikipedia.org/wiki/SIP_Requests).
+By default, svwar uses the REGISTER method. However some devices might not reveal existing extensions through this method. You may specify a different method to scan with, such as OPTIONS and INVITE. Note that INVITE can be noisy and generate a "ring" at the other end. For a list of methods, consult the relevant RFCs or the [Wikipedia page](https://en.wikipedia.org/wiki/SIP_Requests).
 
 Example
 
