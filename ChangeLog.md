@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.3.8
+
+* Documentation: refresh README links and installation notes for the current wiki and DVRTC tutorial
+* Documentation: rename installed man pages and examples to use the `sipvicious_sv*` console scripts
+* Documentation: sync wiki usage pages, installation guidance, optional dependencies, and FAQ links
+* Change: refresh copyright notices and related date metadata through 2026
+
+## v0.3.7
+
+* Tests: switch SIP autotest defaults from demo.sipvicious.pro to pbx1.dvrtc.net
+* Tests: allow overriding autotest SIP host, IP, and CIDR for local DVRTC validation
+* Tests: make autotest shell scripts resolve `common.sh` relative to the script path
+
+## v0.3.6
+
+* Bug fix: stabilize `svwar` INVITE enumeration by tracking dialogs, ACK/BYE handling and CANCEL cleanup
+* Bug fix: retry transient INVITE failures without classifying extensions prematurely
+* Tests: add `svwar` coverage for INVITE dialog state, route sets and incoming request handling
+
 ## v0.3.5
 
 * Bug fix: accept IPv6 literals and bracketed IPv6 URIs consistently in svwar and svcrack
